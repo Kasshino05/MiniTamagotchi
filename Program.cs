@@ -18,7 +18,6 @@ class Program
         Console.WriteLine();
 
         string animal = ChooseAnimal();
-
         Pet pet = new Pet(petName, animal);
 
         Console.WriteLine();
@@ -73,11 +72,9 @@ class Program
             case "Cat":
                 Console.WriteLine($"{pet.Name} likes doing things their own way!");
                 break;
-
             case "Dog":
                 Console.WriteLine($"{pet.Name} loves attention and playing!");
                 break;
-
             case "Rabbit":
                 Console.WriteLine($"{pet.Name} is shy but loves gentle attention!");
                 break;
@@ -105,23 +102,18 @@ class Program
                 case "1":
                     pet.Feed();
                     break;
-
                 case "2":
                     pet.Play();
                     break;
-
                 case "3":
                     pet.Sleep();
                     break;
-
                 case "4":
                     pet.Relax();
                     break;
-
                 case "5":
                     Console.WriteLine($"Goodbye! Take care of {pet.Name}!");
                     return;
-
                 default:
                     Console.WriteLine("Invalid choice! Please select an action between 1 and 5.");
                     continue;
@@ -160,69 +152,5 @@ class Program
         {
             Console.WriteLine($"{pet.Name} is exhausted and needs some sleep!");
         }
-    }
-}
-
-class Pet
-{
-    public string Name { get; }
-    public string Animal { get; }
-
-    public int Hunger { get; private set; } = 50;
-    public int Happiness { get; private set; } = 50;
-    public int Energy { get; private set; } = 100;
-
-    public string Emoji => Animal switch
-    {
-        "Cat" => "🐱",
-        "Dog" => "🐶",
-        "Rabbit" => "🐰",
-        _ => "🐾"
-    };
-
-    public Pet(string name, string animal)
-    {
-        Name = name;
-        Animal = animal;
-    }
-
-    public void Feed()
-    {
-        Console.WriteLine($"{Name} enjoyed the food!");
-        Hunger -= 20;
-    }
-
-    public void Play()
-    {
-        if (Energy >= 15)
-        {
-            Console.WriteLine($"{Name} had fun playing!");
-            Happiness += 20;
-            Energy -= 15;
-        }
-        else
-        {
-            Console.WriteLine($"{Name} is too tired to play!");
-        }
-    }
-
-    public void Sleep()
-    {
-        Console.WriteLine($"{Name} is sleeping...");
-        Energy += 30;
-    }
-
-    public void Relax()
-    {
-        Console.WriteLine($"{Name} is relaxing.");
-    }
-
-    public void UpdateNeeds()
-    {
-        Hunger += 5;
-
-        Hunger = Math.Clamp(Hunger, 0, 100);
-        Happiness = Math.Clamp(Happiness, 0, 100);
-        Energy = Math.Clamp(Energy, 0, 100);
     }
 }
